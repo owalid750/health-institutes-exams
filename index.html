@@ -3,123 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#e30613" />
-    <meta name="description" content="جداول امتحانات الترم الأول 2026/2027 للفرقة الثانية دبلوم المعاهد الفنية الصحية." />
-    <title>جداول امتحانات المعاهد الفنية الصحية | 2026/2027</title>
-    <link rel="icon" href="assets/brand/mohp-logo.jpg" type="image/png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="جدول امتحانات دبلوم المعاهد الفنية الصحية للترم الأول 2026/2027." />
+    <title>جدول امتحانات دبلوم المعاهد الفنية الصحية</title>
+    <link rel="icon" href="assets/brand/mohp-logo.jpg" type="image/jpeg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="top-rule" aria-hidden="true"></div>
-
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="العودة إلى بداية الصفحة">
-          <span class="brand-mark"><img src="assets/brand/mohp-logo.jpg" alt="شعار وزارة الصحة والسكان" /></span>
-          <span class="brand-copy">
-            <strong>وزارة الصحة والسكان</strong>
-            <span>جداول امتحانات المعاهد الفنية الصحية</span>
-          </span>
+        <a class="header-text" href="#top" aria-label="العودة إلى الصفحة الرئيسية">
+          <strong>وزارة الصحة والسكان</strong>
+          <span>قطاع تنمية المهن الطبية — الإدارة المركزية لشئون مقدمي الخدمة</span>
+          <span>الإدارة العامة لشئون المعاهد الفنية الصحية</span>
         </a>
-        <nav class="top-nav" aria-label="التنقل الرئيسي">
-          <a class="nav-link active" href="#schedule">الجداول</a>
-          <a class="nav-link" href="#about">عن الجدول</a>
-          <button class="button button-outline button-small" type="button" id="printButton">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
-            طباعة
-          </button>
-        </nav>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> العام الدراسي 2026 / 2027</p>
-            <h1 id="page-title">جدول امتحانات<br /><span>الترم الأول</span></h1>
-            <p class="hero-lead">للفرقة الثانية — دبلوم المعاهد الفنية الصحية</p>
-            <p class="hero-note">اختر شعبتك من القائمة، واستعرض مواعيد المواد ومدة كل امتحان في لمحة واحدة.</p>
-            <a class="button button-yellow" href="#schedule">استعرض جدولك <span aria-hidden="true">←</span></a>
-          </div>
-          <div class="hero-panel" aria-label="ملخص الجدول">
-            <div class="panel-heading">
-              <span class="panel-kicker">ملخص سريع</span>
-              <span class="panel-badge">معتمد</span>
-            </div>
-            <div class="hero-stat-main"><strong>48</strong><span>امتحانًا</span></div>
-            <div class="hero-panel-row"><span>عدد الشعب</span><strong>08</strong></div>
-            <div class="hero-panel-row"><span>مدة الجدول</span><strong>13 يومًا</strong></div>
-            <div class="hero-panel-row"><span>أول امتحان</span><strong>09 يناير 2027</strong></div>
-            <div class="yellow-corner" aria-hidden="true"></div>
-          </div>
-        </div>
+    <main id="top" class="page-shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle">جدول امتحانات<br /><span>دبلوم المعاهد الفنية الصحية</span></h1>
+        <p class="term-line">الفرقة الثانية — الترم الأول — العام الدراسي 2026 / 2027</p>
       </section>
 
-      <section class="container overview" id="about" aria-labelledby="overview-title">
-        <div class="section-heading compact-heading">
+      <section class="selector-card" aria-labelledby="selectorTitle">
+        <label id="selectorTitle" for="trackSelect">اختر الشعبة</label>
+        <select id="trackSelect">
+          <option value="">اختر الشعبة من القائمة</option>
+        </select>
+        <button class="primary-button" id="showSchedule" type="button">استعرض الجدول <span aria-hidden="true">←</span></button>
+        <p class="selector-hint" id="selectorHint">اختر الشعبة لعرض مواعيد الامتحانات.</p>
+      </section>
+
+      <section class="schedule-panel" id="schedulePanel" aria-labelledby="scheduleTitle" hidden>
+        <div class="schedule-heading">
           <div>
-            <p class="section-kicker">بيانات الجدول</p>
-            <h2 id="overview-title">كل ما تحتاجه في مكان واحد</h2>
+            <p class="heading-kicker">جدول الامتحانات</p>
+            <h2 id="scheduleTitle"></h2>
           </div>
-          <p class="section-description">بيانات مستخرجة من ملف جدول الامتحانات الرسمي المرفق.</p>
+          <div class="schedule-actions">
+            <button class="secondary-button" id="changeTrack" type="button">تغيير الشعبة</button>
+            <button class="print-button secondary-button" id="printButton" type="button" hidden>طباعة الجدول</button>
+          </div>
         </div>
-        <div class="overview-grid">
-          <article class="overview-card"><span class="card-index">01</span><strong>08</strong><span>شُعب تخصصية</span></article>
-          <article class="overview-card"><span class="card-index">02</span><strong>06</strong><span>مواد لكل شعبة</span></article>
-          <article class="overview-card"><span class="card-index">03</span><strong>09—21</strong><span>يناير 2027</span></article>
-          <article class="overview-card overview-card-accent"><span class="card-index">04</span><strong>02—04</strong><span>ساعات الامتحان</span></article>
-        </div>
-      </section>
-
-      <section class="schedule-section" id="schedule" aria-labelledby="schedule-title">
-        <div class="container">
-          <div class="section-heading schedule-heading">
-            <div>
-              <p class="section-kicker">اختر تخصصك</p>
-              <h2 id="schedule-title">جداول الشعب</h2>
-            </div>
-            <div class="view-controls" aria-label="طريقة عرض الجداول">
-              <button class="view-button active" type="button" data-view="cards" aria-label="عرض البطاقات" aria-pressed="true">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
-              </button>
-              <button class="view-button" type="button" data-view="list" aria-label="عرض القائمة" aria-pressed="false">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="track-tabs" id="trackTabs" role="tablist" aria-label="اختيار الشعبة"></div>
-
-          <div class="schedule-toolbar">
-            <label class="search-field" for="searchInput">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-              <span class="sr-only">ابحث في المواد</span>
-              <input id="searchInput" type="search" placeholder="ابحث باسم المادة أو اليوم..." autocomplete="off" />
-              <button class="clear-search" id="clearSearch" type="button" aria-label="مسح البحث" hidden>×</button>
-            </label>
-            <div class="result-count" id="resultCount" aria-live="polite"></div>
-          </div>
-
-          <div class="schedule-layout">
-            <aside class="next-exam" id="nextExam" aria-live="polite"></aside>
-            <div class="exam-content">
-              <div class="schedule-list cards-view" id="scheduleList" aria-live="polite"></div>
-              <div class="empty-state" id="emptyState" hidden>
-                <span class="empty-mark">—</span>
-                <h3>لا توجد نتائج مطابقة</h3>
-                <p>جرّب كلمة أخرى أو امسح البحث لعرض كل المواد.</p>
-              </div>
-            </div>
-          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>التاريخ</th><th>اليوم</th><th>المادة</th><th>من</th><th>إلى</th><th>المدة</th></tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand"><img src="assets/brand/mohp-logo.jpg" alt="" /><span>وزارة الصحة والسكان<br /><small>قطاع تنمية المهن الطبية</small></span></div>
-        <div class="footer-meta"><span>الترم الأول — 2026 / 2027</span><a href="assets/exam-schedule-source.pdf" target="_blank" rel="noopener">فتح ملف المصدر PDF ↗</a></div>
+        <span>وزارة الصحة والسكان — قطاع تنمية المهن الطبية</span>
+        <a href="https://www.linkedin.com/in/waleed-omar-0a1328246?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">تواصل مع المطور ↗</a>
+        <a href="assets/exam-schedule-source.pdf" target="_blank" rel="noopener">ملف الجدول الأصلي PDF</a>
       </div>
     </footer>
 
